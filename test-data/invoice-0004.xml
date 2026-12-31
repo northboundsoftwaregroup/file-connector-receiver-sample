@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Invoice>
+  <Number>INV-0004</Number>
+  <IssueDate>2026-12-30</IssueDate>
+  <Seller>Example Supplier Ltd</Seller>
+  <Buyer>Example Buyer Inc</Buyer>
+  <Total currency="USD">120.00</Total>
+</Invoice>

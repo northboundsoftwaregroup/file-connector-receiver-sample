@@ -1,0 +1,30 @@
+{
+  "note": "Synthetic data only. Hashes are of the exact bytes (LF line endings, no BOM).",
+  "files": [
+    {
+      "file": "report-0001.csv",
+      "length": 13,
+      "sha256": "fa5959e17d78f3173ad130e50fe87904375c519b4a506c1d3057d67d21b9ae16"
+    },
+    {
+      "file": "cmm-measurements-0002.csv",
+      "length": 179,
+      "sha256": "6256324719c0c27846d5ff69361a6a37857361694df40c0f280df4e0b46978cf"
+    },
+    {
+      "file": "pos-daily-sales-0003.csv",
+      "length": 129,
+      "sha256": "c3281185d1b6dd411a0d7349b4f16b1c439b9fe8ce7439b9e265325f630dc218"
+    },
+    {
+      "file": "invoice-0004.xml",
+      "length": 238,
+      "sha256": "a102d8b33da06472c84aa39411f91598c97aaa67f6ef871fe82edbec3b46f7fc"
+    },
+    {
+      "file": "empty-0005.dat",
+      "length": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

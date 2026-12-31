@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Unit and HTTP tests
+        run: dotnet test tests/ReceiverSample.Tests/ReceiverSample.Tests.csproj -c Release --nologo
+      - name: Contract check against the running sample
+        shell: pwsh
+        run: |
+          $bytes = [byte[]]::new(32); [Security.Cryptography.RandomNumberGenerator]::Fill($bytes)
+          $env:FC_TEST_TOKEN = [Convert]::ToHexString($bytes)
+          $env:Receiver__Accounts__0__AccountId = 'ci'
+          $env:Receiver__Accounts__0__TokenSha256 = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($env:FC_TEST_TOKEN))).ToLowerInvariant()
+          $env:Receiver__DatabasePath = Join-Path ([IO.Path]::GetTempPath()) 'ci-receiver.db'
+          dotnet publish src/ReceiverSample/ReceiverSample.csproj -c Release -o out --nologo
+          $p = Start-Process dotnet -ArgumentList 'out/ReceiverSample.dll' -PassThru
+          $ok = $false
+          foreach ($i in 1..60) { try { if ((Invoke-WebRequest http://127.0.0.1:5080/health).StatusCode -eq 200) { $ok = $true; break } } catch { Start-Sleep -Milliseconds 500 } }
+          if (-not $ok) { throw 'receiver did not start' }
+          try { ./scripts/Test-ReceiverContract.ps1 -Endpoint http://127.0.0.1:5080/connector/deliver }
+          finally { Stop-Process -Id $p.Id -Force }
