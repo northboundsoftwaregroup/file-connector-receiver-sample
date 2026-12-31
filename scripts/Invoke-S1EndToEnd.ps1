@@ -5,7 +5,7 @@
 .DESCRIPTION
     You download the S1 evaluation package yourself from
     https://northboundsoftwaregroup.com/file-connector/evaluate.html and accept its
-    evaluation terms there; this script does not download or redistribute it.
+    evaluation terms there (free 30-day non-production evaluation); this script does not download or redistribute it.
 
     The script:
       1. builds and starts this receiver sample on http://127.0.0.1:5080 with a throwaway test token and database,

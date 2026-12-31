@@ -4,7 +4,7 @@ This takes about 15 minutes on one Windows 10 or 11 x64 machine. It runs File Co
 
 ## 1. Get the evaluation package
 
-1. Open the [evaluation page](https://northboundsoftwaregroup.com/file-connector/evaluate.html?utm_source=github&utm_medium=sample&utm_campaign=fc-acq-1), read the evaluation terms, and download the S1 evaluation ZIP.
+1. Open the [evaluation page](https://northboundsoftwaregroup.com/file-connector/evaluate.html), read and accept the evaluation terms (a free 30-day non-production evaluation; no account or email), and download the S1 evaluation ZIP.
 2. Check its SHA-256 against the value published on that page:
 
    ```powershell
@@ -84,4 +84,4 @@ Check progress from a second window:
 4. Run the sender against your HTTPS endpoint with a test account, then test a duplicate POST, a reused ID, an interrupted response and unavailable storage on your side. A passing local demo alone is not a finished integration.
 5. Check your workload against [LIMITATIONS.md](LIMITATIONS.md) before a customer installation.
 
-When it works and you want to ship it to customers, the commercial license is per licensed software product: [pricing](https://northboundsoftwaregroup.com/file-connector/?utm_source=github&utm_medium=sample&utm_campaign=fc-acq-1#pricing).
+When it works and you want to ship it to customers, the commercial license is per licensed software product: [pricing](https://northboundsoftwaregroup.com/file-connector/#pricing).

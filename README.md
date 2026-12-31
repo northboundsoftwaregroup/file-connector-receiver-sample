@@ -1,6 +1,6 @@
 # File Connector receiver sample
 
-A small, MIT-licensed ASP.NET Core service that receives files from [File Connector](https://northboundsoftwaregroup.com/file-connector/?utm_source=github&utm_medium=sample&utm_campaign=fc-acq-1), the Windows agent that moves completed files from your customers' machines to your HTTPS endpoint. It returns the exact receipt the agent checks, stores each delivery once, and turns retries into duplicates instead of second imports.
+A small, MIT-licensed ASP.NET Core service that receives files from [File Connector](https://northboundsoftwaregroup.com/file-connector/), the Windows agent that moves completed files from your customers' machines to your HTTPS endpoint. It returns the exact receipt the agent checks, stores each delivery once, and turns retries into duplicates instead of second imports.
 
 Use it to see what your side of the integration involves before you decide whether to build a Windows file uploader yourself or license one.
 
@@ -109,8 +109,8 @@ The sample's storage gives process-crash recovery on one machine. It is not a po
 
 ## File Connector
 
-- Evaluate free (non-production evaluation terms): https://northboundsoftwaregroup.com/file-connector/evaluate.html?utm_source=github&utm_medium=sample&utm_campaign=fc-acq-1
-- Pricing: $99/month or $990/year per licensed software product, unlimited downstream installations during active coverage: https://northboundsoftwaregroup.com/file-connector/?utm_source=github&utm_medium=sample&utm_campaign=fc-acq-1#pricing
+- Free 30-day non-production evaluation, no account or email (you accept the evaluation terms on the page): https://northboundsoftwaregroup.com/file-connector/evaluate.html
+- Pricing: $99/month or $990/year per licensed software product, unlimited downstream installations during active coverage: https://northboundsoftwaregroup.com/file-connector/#pricing
 - Documentation: https://northboundsoftwaregroup.com/file-connector/docs/
 
 Questions or problems with this sample: open an issue. Questions about File Connector: support@northboundsoftwaregroup.com.
