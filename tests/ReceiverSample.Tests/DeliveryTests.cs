@@ -7,6 +7,7 @@ using FileConnector.ReceiverSample;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
+using Xunit;
 
 namespace FileConnector.ReceiverSample.Tests;
 
