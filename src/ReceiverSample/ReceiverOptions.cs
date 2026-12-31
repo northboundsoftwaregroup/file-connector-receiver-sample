@@ -3,8 +3,8 @@ namespace FileConnector.ReceiverSample;
 /// <summary>Settings read from the "Receiver" configuration section.</summary>
 public sealed class ReceiverOptions
 {
-    /// <summary>Path of the SQLite database that holds accepted deliveries.</summary>
-    public string DatabasePath { get; set; } = "receiver-sample.db";
+    /// <summary>Directory that holds accepted deliveries. Keep it on one local volume.</summary>
+    public string StoreDirectory { get; set; } = "receiver-store";
 
     /// <summary>
     /// One entry per sending account. Only the SHA-256 of each bearer token is

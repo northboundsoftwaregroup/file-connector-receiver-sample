@@ -14,11 +14,11 @@ public sealed class ReceiverFactory : WebApplicationFactory<Program>
 {
     public const string TokenA = "test-token-account-a";
     public const string TokenB = "test-token-account-b";
-    public string DatabasePath { get; } = Path.Combine(Path.GetTempPath(), $"fc-sample-{Guid.NewGuid():N}.db");
+    public string StoreDirectory { get; } = Path.Combine(Path.GetTempPath(), $"fc-sample-{Guid.NewGuid():N}");
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
-        builder.UseSetting("Receiver:DatabasePath", DatabasePath);
+        builder.UseSetting("Receiver:StoreDirectory", StoreDirectory);
         builder.UseSetting("Receiver:Accounts:0:AccountId", "account-a");
         builder.UseSetting("Receiver:Accounts:0:TokenSha256", Hash(TokenA));
         builder.UseSetting("Receiver:Accounts:1:AccountId", "account-b");

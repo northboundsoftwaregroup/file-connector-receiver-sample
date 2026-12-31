@@ -28,7 +28,7 @@ jobs:
           $env:FC_TEST_TOKEN = [Convert]::ToHexString($bytes)
           $env:Receiver__Accounts__0__AccountId = 'ci'
           $env:Receiver__Accounts__0__TokenSha256 = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($env:FC_TEST_TOKEN))).ToLowerInvariant()
-          $env:Receiver__DatabasePath = Join-Path ([IO.Path]::GetTempPath()) 'ci-receiver.db'
+          $env:Receiver__StoreDirectory = Join-Path ([IO.Path]::GetTempPath()) 'ci-receiver-store'
           dotnet publish src/ReceiverSample/ReceiverSample.csproj -c Release -o out --nologo
           $p = Start-Process dotnet -ArgumentList 'out/ReceiverSample.dll' -PassThru
           $ok = $false

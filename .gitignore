@@ -1,9 +1,10 @@
 bin/
 obj/
 out/
-*.db
-*.db-wal
-*.db-shm
+
+
+
 TestResults/
 .vs/
 *.user
+receiver-store/

@@ -3,7 +3,6 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Primitives;
 
@@ -94,7 +93,7 @@ public static class DeliveryEndpoint
         {
             result = await store.AcceptAsync(accountId, deliveryId, actualSha, payload.LongLength, fileName, payload, ct);
         }
-        catch (SqliteException ex)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             log.LogWarning(ex, "Storage unavailable for delivery {DeliveryId}", deliveryId);
             await Problem(context, StatusCodes.Status503ServiceUnavailable, "storage_unavailable");

@@ -131,7 +131,7 @@ try {
     $env:FC_SAMPLE_E2E_TOKEN = $token
     $env:Receiver__Accounts__0__AccountId = 'e2e-test'
     $env:Receiver__Accounts__0__TokenSha256 = $tokenHash
-    $env:Receiver__DatabasePath = Join-Path $WorkRoot 'receiver.db'
+    $env:Receiver__StoreDirectory = Join-Path $WorkRoot 'receiver-store'
     $env:Receiver__EnableStats = 'true'
     $env:Urls = 'http://127.0.0.1:5080'
 
