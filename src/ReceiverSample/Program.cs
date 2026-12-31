@@ -8,6 +8,12 @@ builder.Services.AddSingleton<IngestStore>();
 // Reject bodies larger than File Connector ever sends before reading them.
 builder.WebHost.ConfigureKestrel(kestrel => kestrel.Limits.MaxRequestBodySize = DeliveryRules.MaxBytes);
 
+// Loopback only unless you configure Urls yourself (for example behind an HTTPS reverse proxy).
+if (string.IsNullOrEmpty(builder.Configuration["Urls"]))
+{
+    builder.WebHost.UseUrls("http://127.0.0.1:5080");
+}
+
 var app = builder.Build();
 
 app.Services.GetRequiredService<IngestStore>().Initialize();
